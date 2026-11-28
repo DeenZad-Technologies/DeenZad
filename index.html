@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriGuard | Warehouse Quality System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div><strong>AgriGuard</strong><small>WAREHOUSE SYSTEM</small></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="products"><span>▤</span> Product register</button>
+        <button class="nav-link" data-page="inspection"><span>✓</span> Quality inspection</button>
+        <button class="nav-link" data-page="warnings"><span>⚠</span> Warning centre <b class="nav-count" id="warningNavCount">3</b></button>
+        <button class="nav-link" data-page="maintenance"><span>⚙</span> Maintenance</button>
+        <button class="nav-link" data-page="history"><span>◷</span> Inspection history</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Need assistance?</strong><p>Review inspection procedures and quality standards.</p><button onclick="showToast('Help guide is a demo feature.')">Open help guide →</button></div>
+        <div class="user"><div class="avatar">WM</div><div><strong>Warehouse Manager</strong><small>Administrator</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+        <div><div class="eyebrow">WAREHOUSE OPERATIONS</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="date-label" id="todayLabel"></span><button class="notification" onclick="navigate('warnings')" aria-label="Warnings">♧<i></i></button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><h2>Good morning, Manager</h2><p>Here is your warehouse quality overview.</p></div><button class="primary-btn" onclick="navigate('inspection')">＋ New inspection</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total product batches</span><span class="stat-icon blue">▤</span></div><strong id="totalBatches">128</strong><small>Registered in the warehouse</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Passed inspections</span><span class="stat-icon green">✓</span></div><strong id="passedCount">94</strong><small class="positive">Quality checks passed</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active warnings</span><span class="stat-icon orange">⚠</span></div><strong id="activeWarnings">3</strong><small class="negative">Require attention</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Maintenance due</span><span class="stat-icon purple">⚙</span></div><strong id="maintenanceDue">2</strong><small>Tasks due or overdue</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Recent inspections</h3><p>Latest quality checks recorded</p></div><button class="text-btn" onclick="navigate('history')">View all →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>PRODUCT / BATCH</th><th>DATE</th><th>INSPECTOR</th><th>RESULT</th></tr></thead><tbody id="recentInspections"></tbody></table></div>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><h3>Attention required</h3><p>Items needing follow-up</p></div><button class="text-btn" onclick="navigate('warnings')">View all →</button></div><div id="dashboardWarnings" class="alert-list"></div></article>
+        </div>
+        <article class="panel maintenance-summary"><div class="panel-heading"><div><h3>Maintenance overview</h3><p>Equipment care schedule</p></div><button class="text-btn" onclick="navigate('maintenance')">Manage tasks →</button></div><div id="dashboardMaintenance" class="maintenance-list"></div></article>
+      </section>
+
+      <section class="page" id="page-products">
+        <div class="page-intro"><div><h2>Product register</h2><p>Manage agricultural products and their batch details.</p></div><button class="primary-btn" onclick="showToast('Add product form can be connected to a database.')">＋ Add product</button></div>
+        <article class="panel"><div class="toolbar"><input id="productSearch" type="search" placeholder="Search product or batch..." aria-label="Search products"><select id="productFilter"><option value="all">All storage statuses</option><option>Stored</option><option>Under review</option><option>Quarantined</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>BATCH ID</th><th>QUANTITY</th><th>STORAGE AREA</th><th>STATUS</th></tr></thead><tbody id="productsTable"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-inspection">
+        <div class="page-intro"><div><h2>Quality inspection</h2><p>Record condition checks for any agricultural product batch.</p></div><span class="soft-tag">INSPECTION FORM</span></div>
+        <div class="form-layout">
+          <article class="panel form-panel"><form id="inspectionForm">
+            <h3>Batch information</h3><div class="form-grid">
+              <label>Product name<input name="product" required placeholder="e.g. Maize"></label>
+              <label>Batch ID<input name="batch" required placeholder="e.g. MZ-2026-014"></label>
+              <label>Inspector name<input name="inspector" required placeholder="Enter your name"></label>
+              <label>Inspection date<input name="date" id="inspectionDate" type="date" required></label>
+              <label class="full">Storage location<input name="location" placeholder="e.g. Warehouse A / Section 2"></label>
+            </div>
+            <div class="section-rule"></div><h3>Quality checklist</h3><p class="form-hint">Select the condition that best describes each item.</p>
+            <div id="checklist" class="checklist"></div>
+            <label class="full notes-label">Inspector's notes<textarea name="notes" rows="3" placeholder="Add observations, corrective actions or comments..."></textarea></label>
+            <div class="form-footer"><button type="reset" class="secondary-btn">Clear form</button><button type="submit" class="primary-btn">Evaluate & save inspection</button></div>
+          </form></article>
+          <aside class="panel result-panel"><div class="result-symbol">✓</div><h3>Automatic evaluation</h3><p>Choose the checklist conditions to calculate a result.</p><div id="liveResult" class="result-placeholder">Your inspection result will appear here.</div><div class="evaluation-key"><div><i class="dot pass"></i><span><b>Pass</b><small>Conditions are acceptable</small></span></div><div><i class="dot caution"></i><span><b>Caution</b><small>Corrective action recommended</small></span></div><div><i class="dot fail"></i><span><b>Quarantine</b><small>Critical issue; isolate the batch</small></span></div></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-warnings">
+        <div class="page-intro"><div><h2>Warning centre</h2><p>Review quality issues and take corrective action.</p></div><span class="soft-tag warning-tag" id="warningCountLabel">3 active alerts</span></div>
+        <div id="warningsList" class="warning-cards"></div>
+      </section>
+
+      <section class="page" id="page-maintenance">
+        <div class="page-intro"><div><h2>Maintenance monitoring</h2><p>Track warehouse equipment servicing and scheduled tasks.</p></div><button class="primary-btn" onclick="showToast('New maintenance task form can be connected to a database.')">＋ Add task</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><span>All tasks</span><strong id="taskTotal">5</strong></article><article class="stat-card"><span>Due / overdue</span><strong id="taskDue">2</strong></article><article class="stat-card"><span>Completed</span><strong id="taskCompleted">3</strong></article></div>
+        <article class="panel"><div class="panel-heading"><div><h3>Equipment maintenance schedule</h3><p>Mark a task complete after servicing.</p></div></div><div id="maintenanceTasks" class="task-list"></div></article>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="page-intro"><div><h2>Inspection history</h2><p>Review previously recorded quality inspections.</p></div><button class="secondary-btn" onclick="exportHistory()">↓ Export CSV</button></div>
+        <article class="panel"><div class="toolbar"><input id="historySearch" type="search" placeholder="Search product, batch or inspector..."></div><div class="table-wrap"><table><thead><tr><th>PRODUCT / BATCH</th><th>DATE</th><th>INSPECTOR</th><th>LOCATION</th><th>RESULT</th></tr></thead><tbody id="historyTable"></tbody></table></div></article>
+      </section>
+      <footer class="footer">AgriGuard Warehouse Quality System <span>Front-end demonstration · Sample data</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
